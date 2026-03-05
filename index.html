@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Sign In</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <h2>Form Sign In</h2>
+        <hr class="divider">
+        
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Masukkan Username">
+            </div>
+            
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Masukkan Password">
+            </div>
+            
+            <hr class="divider">
+            
+            <div id="errorMessage" class="error-message"></div>
+            
+            <button type="submit" id="signInBtn">Sign In</button>
+        </form>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const errorMessage = document.getElementById('errorMessage');
+
+        loginForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const usernameValue = document.getElementById('username').value;
+            const passwordValue = document.getElementById('password').value;
+
+            // Syarat wajib: Error Message jika kosong
+            if (usernameValue.trim() === '' || passwordValue.trim() === '') {
+                errorMessage.textContent = 'Username atau Password tidak boleh kosong.';
+                errorMessage.style.display = 'block';
+            } else {
+                errorMessage.style.display = 'none';
+                // Syarat wajib: Mengarahkan ke akun Instagram pribadi jika terisi
+                window.location.href = 'https://www.instagram.com/eysafranata_smb/';
+            }
+        });
+    </script>
+
+</body>
+</html>
